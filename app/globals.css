@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --marble: #F1F0EC;
-  --marble-warm: #F5EFE4;
-  --stone: #D9D6CE;
-  --stone-deep: #B8B3A7;
-  --umber: #2A1810;
-  --umber-muted: #5C493E;
-  --brass: #B8923F;
-  --brass-deep: #7A5C1B;
-  --kumkum: #A32A2A;
-  --tulsi: #2F4A3A;
-  --tulsi-light: #E7ECE9;
+  --marble: #F6F8FC;
+  --marble-warm: #EDF1FB;
+  --stone: #CED7F2;
+  --stone-deep: #8E9ED8;
+  --umber: #151B6B;
+  --umber-muted: #444C7E;
+  --brass: #95AAFA;
+  --brass-deep: #1E288A;
+  --kumkum: #B83232;
+  --tulsi: #151B6B;
+  --tulsi-light: #E8EEFD;
 }
 
 @theme inline {
@@ -57,10 +57,10 @@ h1, h2, h3, h4, .font-display {
   letter-spacing: -0.01em;
 }
 
-/* Subtle Makrana marble veining texture at very low contrast */
+/* Subtle marble veining texture harmonized with logo periwinkle-stone */
 .marble-surface {
   background-color: var(--marble);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640'%3E%3Cpath d='M-20 140 C 120 110, 210 230, 340 190 C 460 155, 530 260, 670 210' fill='none' stroke='%23D9D6CE' stroke-width='1.1' opacity='0.38'/%3E%3Cpath d='M-10 420 C 140 460, 250 350, 410 390 C 520 420, 580 340, 660 365' fill='none' stroke='%23D9D6CE' stroke-width='0.9' opacity='0.28'/%3E%3Cpath d='M180 -10 C 210 130, 140 270, 240 410 C 300 495, 270 570, 310 660' fill='none' stroke='%23D9D6CE' stroke-width='0.8' opacity='0.24'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640' viewBox='0 0 640 640'%3E%3Cpath d='M-20 140 C 120 110, 210 230, 340 190 C 460 155, 530 260, 670 210' fill='none' stroke='%23CED7F2' stroke-width='1.1' opacity='0.48'/%3E%3Cpath d='M-10 420 C 140 460, 250 350, 410 390 C 520 420, 580 340, 660 365' fill='none' stroke='%23CED7F2' stroke-width='0.9' opacity='0.36'/%3E%3Cpath d='M180 -10 C 210 130, 140 270, 240 410 C 300 495, 270 570, 310 660' fill='none' stroke='%23CED7F2' stroke-width='0.8' opacity='0.32'/%3E%3C/svg%3E");
   background-size: 640px 640px;
 }
 

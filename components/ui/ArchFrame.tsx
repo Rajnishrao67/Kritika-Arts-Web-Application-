@@ -27,7 +27,7 @@ export function ArchFrame({
 
   return (
     <div
-      className={`relative overflow-hidden border border-stone bg-[#EAE7DF] ${shapeClass} ${className}`}
+      className={`relative overflow-hidden border border-stone bg-[#E8EDF9] ${shapeClass} ${className}`}
     >
       {children}
     </div>

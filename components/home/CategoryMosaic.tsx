@@ -64,14 +64,14 @@ export function CategoryMosaic() {
             return (
               <article
                 key={dept._id}
-                className={`group relative flex flex-col justify-between border border-brass/45 bg-marble/90 p-3 sm:p-4 transition-all duration-300 hover:border-brass focus-within:border-brass hover:shadow-[0_0_24px_-6px_rgba(184,146,63,0.35)] focus-within:shadow-[0_0_24px_-6px_rgba(184,146,63,0.35)] ${dept.gridSpanClass}`}
+                className={`group relative flex flex-col justify-between border border-brass/55 bg-marble/90 p-3 sm:p-4 transition-all duration-300 hover:border-brass-deep focus-within:border-brass-deep hover:shadow-[0_0_24px_-6px_rgba(149,170,250,0.48)] focus-within:shadow-[0_0_24px_-6px_rgba(149,170,250,0.48)] ${dept.gridSpanClass}`}
               >
                 <Link
                   href={`/category/${dept.slug.current}`}
                   className="block flex-1 focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
                   <div
-                    className={`relative w-full overflow-hidden border border-stone/80 bg-[#EAE7DF] ${shapeContainerClass(
+                    className={`relative w-full overflow-hidden border border-stone/80 bg-[#E8EDF9] ${shapeContainerClass(
                       dept.frameShape,
                       dept.tileRole
                     )}`}

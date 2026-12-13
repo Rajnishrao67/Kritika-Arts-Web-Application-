@@ -3,12 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { getDepartments, type DepartmentDocument, type FrameShape } from "@/lib/catalog";
 import { useAppStore } from "@/store/useAppStore";
 
 function shapeContainerClass(shape: FrameShape, role: DepartmentDocument["tileRole"]): string {
   if (shape === "circle") {
-    return "rounded-full aspect-square max-w-[200px] mx-auto";
+    return "rounded-full aspect-square max-w-[160px] sm:max-w-[200px] mx-auto";
   }
   if (shape === "arch") {
     return role === "feature"
@@ -32,6 +33,7 @@ function shapeContainerClass(shape: FrameShape, role: DepartmentDocument["tileRo
 export function CategoryMosaic() {
   const departments = getDepartments();
   const language = useAppStore((s) => s.language);
+  const prefersReducedMotion = useReducedMotion();
   const [expandedSlug, setExpandedSlug] = useState<string | null>(null);
 
   return (
@@ -40,7 +42,7 @@ export function CategoryMosaic() {
       className="marble-surface border-b border-stone py-16 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mb-12 max-w-2xl">
+        <div className="mb-10 sm:mb-12 max-w-2xl">
           <h2
             id="browse-sanctum-heading"
             className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] text-umber leading-tight"
@@ -54,8 +56,7 @@ export function CategoryMosaic() {
           </p>
         </div>
 
-        {/* 15-department asymmetric mosaic: 2-col mobile, 3-col tablet, 12-col desktop */}
-        <div className="grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-3 lg:grid-cols-12 lg:auto-rows-[minmax(210px,auto)]">
+        <div className="grid grid-cols-2 gap-3.5 sm:gap-5 md:grid-cols-3 lg:grid-cols-12 lg:auto-rows-[minmax(210px,auto)]">
           {departments.map((dept) => {
             const isOpenOnTouch = expandedSlug === dept.slug.current;
             const deptName = language === "hi" ? dept.nameHi : dept.name;
@@ -63,9 +64,8 @@ export function CategoryMosaic() {
             return (
               <article
                 key={dept._id}
-                className={`group relative flex flex-col justify-between border border-brass/45 bg-marble/90 p-3.5 sm:p-4 transition-all duration-300 hover:border-brass focus-within:border-brass hover:shadow-[0_0_24px_-6px_rgba(184,146,63,0.35)] focus-within:shadow-[0_0_24px_-6px_rgba(184,146,63,0.35)] ${dept.gridSpanClass}`}
+                className={`group relative flex flex-col justify-between border border-brass/45 bg-marble/90 p-3 sm:p-4 transition-all duration-300 hover:border-brass focus-within:border-brass hover:shadow-[0_0_24px_-6px_rgba(184,146,63,0.35)] focus-within:shadow-[0_0_24px_-6px_rgba(184,146,63,0.35)] ${dept.gridSpanClass}`}
               >
-                {/* Primary link covering image & heading */}
                 <Link
                   href={`/category/${dept.slug.current}`}
                   className="block flex-1 focus-visible:outline-2 focus-visible:outline-offset-4"
@@ -89,10 +89,10 @@ export function CategoryMosaic() {
                     />
                   </div>
 
-                  <div className="mt-3 flex items-baseline justify-between gap-2">
+                  <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                     <h3
                       className={`text-umber leading-snug group-hover:text-brass-deep transition-colors ${
-                        dept.tileRole === "feature" ? "text-xl sm:text-2xl" : "text-base sm:text-lg"
+                        dept.tileRole === "feature" ? "text-lg sm:text-2xl" : "text-sm sm:text-lg"
                       } ${
                         language === "hi"
                           ? "font-[family-name:var(--font-devanagari)] font-semibold"
@@ -101,13 +101,12 @@ export function CategoryMosaic() {
                     >
                       {deptName}
                     </h3>
-                    <span className="shrink-0 text-xs text-umber-muted">
+                    <span className="shrink-0 text-[11px] sm:text-xs text-umber-muted">
                       {dept.productCount} {language === "hi" ? "वस्तुएँ" : "pieces"}
                     </span>
                   </div>
                 </Link>
 
-                {/* Top 3 subcategories: visible on hover/focus on desktop, toggleable on touch */}
                 {dept.topSubcategories.length > 0 && (
                   <div className="mt-2 pt-2 border-t border-stone/60">
                     <button
@@ -118,16 +117,37 @@ export function CategoryMosaic() {
                         )
                       }
                       aria-expanded={isOpenOnTouch}
-                      className="text-[11px] font-medium text-brass-deep underline-offset-2 hover:underline md:hidden"
+                      className="text-xs font-medium text-brass-deep underline-offset-2 hover:underline py-1 md:hidden"
                     >
                       {isOpenOnTouch ? "Hide sub-categories" : "Sub-categories"}
                     </button>
 
-                    <ul
-                      className={`${
-                        isOpenOnTouch ? "flex" : "hidden"
-                      } md:flex md:opacity-0 md:max-h-0 md:overflow-hidden md:group-hover:opacity-100 md:group-hover:max-h-24 md:group-focus-within:opacity-100 md:group-focus-within:max-h-24 transition-all duration-300 flex-wrap gap-x-3 gap-y-1 pt-1 text-xs text-umber-muted`}
-                    >
+                    {/* Animated mobile sub-category reveal */}
+                    <AnimatePresence initial={false}>
+                      {isOpenOnTouch && (
+                        <motion.ul
+                          initial={prefersReducedMotion ? false : { height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={prefersReducedMotion ? undefined : { height: 0, opacity: 0 }}
+                          transition={{ duration: 0.2 }}
+                          className="overflow-hidden flex flex-wrap gap-x-3 gap-y-1.5 pt-1 text-xs text-umber-muted md:hidden"
+                        >
+                          {dept.topSubcategories.slice(0, 3).map((sub) => (
+                            <li key={sub._id + sub.href}>
+                              <Link
+                                href={sub.href}
+                                className="hover:text-umber hover:underline underline-offset-2"
+                              >
+                                {language === "hi" ? sub.nameHi : sub.name}
+                              </Link>
+                            </li>
+                          ))}
+                        </motion.ul>
+                      )}
+                    </AnimatePresence>
+
+                    {/* Desktop/tablet hover/focus reveal */}
+                    <ul className="hidden md:flex md:opacity-0 md:max-h-0 md:overflow-hidden md:group-hover:opacity-100 md:group-hover:max-h-24 md:group-focus-within:opacity-100 md:group-focus-within:max-h-24 transition-all duration-300 flex-wrap gap-x-3 gap-y-1 pt-1 text-xs text-umber-muted">
                       {dept.topSubcategories.slice(0, 3).map((sub) => (
                         <li key={sub._id + sub.href}>
                           <Link

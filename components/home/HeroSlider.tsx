@@ -44,7 +44,7 @@ const TONE_THEME: Record<
     mutedClass: "text-umber-muted",
     ctaClass: "bg-brass text-umber hover:bg-brass/90",
     archBorderClass: "border-stone bg-marble/90",
-    navBtnClass: "border-stone bg-marble/90 text-umber hover:border-brass-deep",
+    navBtnClass: "border-stone bg-marble/95 text-umber hover:border-brass-deep",
     progressTrackClass: "bg-stone",
   },
   umber: {
@@ -53,7 +53,7 @@ const TONE_THEME: Record<
     mutedClass: "text-[#D9D6CE]",
     ctaClass: "bg-brass text-umber hover:bg-brass/90",
     archBorderClass: "border-brass/55 bg-[#20120C]",
-    navBtnClass: "border-brass/40 bg-[#2A1810]/90 text-marble hover:border-brass",
+    navBtnClass: "border-brass/40 bg-[#2A1810]/95 text-marble hover:border-brass",
     progressTrackClass: "bg-marble/20",
   },
   brass: {
@@ -62,7 +62,7 @@ const TONE_THEME: Record<
     mutedClass: "text-[#4D3B2F]",
     ctaClass: "bg-umber text-marble hover:bg-umber/90",
     archBorderClass: "border-brass-deep/45 bg-[#F5EFE2]",
-    navBtnClass: "border-brass-deep/40 bg-[#F5EFE2]/90 text-umber hover:border-umber",
+    navBtnClass: "border-brass-deep/40 bg-[#F5EFE2]/95 text-umber hover:border-umber",
     progressTrackClass: "bg-umber/15",
   },
   tulsi: {
@@ -71,7 +71,7 @@ const TONE_THEME: Record<
     mutedClass: "text-[#DCE4DF]",
     ctaClass: "bg-brass text-umber hover:bg-brass/90",
     archBorderClass: "border-brass/55 bg-[#243A2D]",
-    navBtnClass: "border-marble/30 bg-[#2F4A3A]/90 text-marble hover:border-brass",
+    navBtnClass: "border-marble/30 bg-[#2F4A3A]/95 text-marble hover:border-brass",
     progressTrackClass: "bg-marble/20",
   },
   granite: {
@@ -80,7 +80,7 @@ const TONE_THEME: Record<
     mutedClass: "text-[#D2CEC5]",
     ctaClass: "bg-brass text-umber hover:bg-brass/90",
     archBorderClass: "border-brass/65 bg-[#121110]",
-    navBtnClass: "border-brass/40 bg-[#191816]/90 text-marble hover:border-brass",
+    navBtnClass: "border-brass/40 bg-[#191816]/95 text-marble hover:border-brass",
     progressTrackClass: "bg-marble/20",
   },
   kumkum: {
@@ -89,7 +89,7 @@ const TONE_THEME: Record<
     mutedClass: "text-[#EADBD9]",
     ctaClass: "bg-brass text-umber hover:bg-brass/90",
     archBorderClass: "border-brass/60 bg-[#2C1211]",
-    navBtnClass: "border-brass/40 bg-[#3B1918]/90 text-marble hover:border-brass",
+    navBtnClass: "border-brass/40 bg-[#3B1918]/95 text-marble hover:border-brass",
     progressTrackClass: "bg-marble/20",
   },
 };
@@ -139,7 +139,6 @@ export function HeroSlider() {
     };
   }, [emblaApi]);
 
-  // Pause autoplay when tab is hidden
   useEffect(() => {
     if (!emblaApi || prefersReducedMotion) return;
     const plugin = autoplayPlugin.current;
@@ -190,7 +189,6 @@ export function HeroSlider() {
       onBlurCapture={() => setIsPaused(false)}
       className="relative w-full overflow-hidden border-b border-stone"
     >
-      {/* Screen reader live announcement for current slide */}
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         Slide {selectedIndex + 1} of {slides.length}:{" "}
         {activeLang === "hi" ? activeSlide.headlineHi : activeSlide.headline}
@@ -213,11 +211,10 @@ export function HeroSlider() {
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${idx + 1} of ${slides.length}`}
-                className={`relative min-w-0 flex-[0_0_100%] min-h-[560px] h-[78svh] md:h-[88vh] flex items-center transition-colors duration-700 ${
+                className={`relative min-w-0 flex-[0_0_100%] min-h-[78svh] lg:min-h-[560px] lg:h-[88vh] flex items-center transition-colors duration-700 ${
                   slideWarmed ? "bg-[#F5EBDC]" : theme.bgClass
                 }`}
               >
-                {/* Warm lamp halo on Slide 1 when diya is lit */}
                 {slide.hasDiyaInteraction && (
                   <div
                     aria-hidden="true"
@@ -226,13 +223,65 @@ export function HeroSlider() {
                     }`}
                     style={{
                       background:
-                        "radial-gradient(circle at 72% 48%, rgba(224, 159, 62, 0.22) 0%, rgba(184, 146, 63, 0.08) 40%, rgba(241, 240, 236, 0) 70%)",
+                        "radial-gradient(circle at 68% 42%, rgba(224, 159, 62, 0.24) 0%, rgba(184, 146, 63, 0.08) 42%, rgba(241, 240, 236, 0) 72%)",
                     }}
                   />
                 )}
 
-                <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-4 py-10 sm:px-6 lg:grid-cols-12 lg:gap-12">
-                  {/* Left: Editorial headline + thin brass progress line + CTA */}
+                <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-6 px-4 pt-6 pb-20 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:py-12">
+                  {/* Arch image comes first on mobile (order-1) with compact proportions, right column on desktop (lg:order-2) */}
+                  <motion.div
+                    initial={false}
+                    animate={{
+                      opacity: isActive || prefersReducedMotion ? 1 : 0.25,
+                      x: prefersReducedMotion ? 0 : isActive ? 0 : -24,
+                      scale: prefersReducedMotion ? 1 : isActive ? 1 : 0.96,
+                    }}
+                    transition={{
+                      duration: prefersReducedMotion ? 0 : 0.7,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                    className="order-1 lg:order-2 lg:col-span-6 flex items-end justify-center lg:justify-end gap-3 sm:gap-4"
+                  >
+                    {slide.hasDiyaInteraction && (
+                      <motion.div
+                        animate={
+                          prefersReducedMotion || !diyaLit
+                            ? { scale: 1 }
+                            : { scale: [1, 1.03, 1] }
+                        }
+                        transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+                        className="w-14 h-14 sm:w-20 sm:h-20 pb-2 sm:pb-4 shrink-0"
+                      >
+                        <DiyaIllustration lit={diyaLit} className="w-full h-full" />
+                      </motion.div>
+                    )}
+
+                    <div
+                      className={`relative w-[195px] sm:w-[270px] lg:w-full lg:max-w-[390px] p-2 sm:p-3 border rounded-t-[999px] rounded-b-sm transition-shadow duration-700 ${
+                        theme.archBorderClass
+                      }`}
+                      style={{
+                        boxShadow: slideWarmed
+                          ? "0 0 0 1px rgba(184, 146, 63, 0.55), 0 28px 65px -20px rgba(224, 159, 62, 0.45)"
+                          : "0 0 0 1px rgba(184, 146, 63, 0.32), 0 24px 55px -24px rgba(184, 146, 63, 0.32)",
+                      }}
+                    >
+                      <ArchFrame shape="arch" className="aspect-[4/5]">
+                        <Image
+                          src={slide.image.src}
+                          alt={slide.image.alt}
+                          fill
+                          priority={idx === 0}
+                          loading={idx === 0 ? "eager" : "lazy"}
+                          sizes="(max-width: 640px) 195px, (max-width: 1024px) 270px, 390px"
+                          className="object-cover"
+                        />
+                      </ArchFrame>
+                    </div>
+                  </motion.div>
+
+                  {/* Left: Editorial headline + thin brass progress line + copy + CTA */}
                   <motion.div
                     initial={false}
                     animate={{
@@ -243,10 +292,16 @@ export function HeroSlider() {
                       duration: prefersReducedMotion ? 0 : 0.7,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    className="lg:col-span-6 space-y-5 z-10"
+                    className="order-2 lg:order-1 lg:col-span-6 space-y-3.5 sm:space-y-5 z-10"
                   >
-                    <h1
-                      className={`text-3xl sm:text-5xl lg:text-[3.5rem] leading-[1.1] max-w-[16ch] ${
+                    <motion.h1
+                      initial={false}
+                      animate={{
+                        opacity: isActive || prefersReducedMotion ? 1 : 0,
+                        y: prefersReducedMotion ? 0 : isActive ? 0 : 10,
+                      }}
+                      transition={{ duration: prefersReducedMotion ? 0 : 0.55, delay: 0.05 }}
+                      className={`text-[1.75rem] sm:text-4xl lg:text-[3.4rem] leading-[1.12] max-w-[18ch] ${
                         theme.textClass
                       } ${
                         activeLang === "hi"
@@ -255,11 +310,11 @@ export function HeroSlider() {
                       }`}
                     >
                       {headline}
-                    </h1>
+                    </motion.h1>
 
                     {/* Thin brass progress line under the headline */}
                     <div
-                      className={`relative h-[2px] w-48 overflow-hidden ${theme.progressTrackClass}`}
+                      className={`relative h-[2px] w-40 sm:w-48 overflow-hidden ${theme.progressTrackClass}`}
                       aria-hidden="true"
                     >
                       {isActive ? (
@@ -279,14 +334,30 @@ export function HeroSlider() {
                       )}
                     </div>
 
-                    <p className={`max-w-[52ch] text-base sm:text-lg leading-relaxed ${theme.mutedClass}`}>
+                    <motion.p
+                      initial={false}
+                      animate={{
+                        opacity: isActive || prefersReducedMotion ? 1 : 0,
+                        y: prefersReducedMotion ? 0 : isActive ? 0 : 8,
+                      }}
+                      transition={{ duration: prefersReducedMotion ? 0 : 0.55, delay: 0.1 }}
+                      className={`max-w-[52ch] text-sm sm:text-base lg:text-lg leading-relaxed ${theme.mutedClass}`}
+                    >
                       {copy}
-                    </p>
+                    </motion.p>
 
-                    <div className="flex flex-wrap items-center gap-4 pt-1">
+                    <motion.div
+                      initial={false}
+                      animate={{
+                        opacity: isActive || prefersReducedMotion ? 1 : 0,
+                        y: prefersReducedMotion ? 0 : isActive ? 0 : 8,
+                      }}
+                      transition={{ duration: prefersReducedMotion ? 0 : 0.55, delay: 0.15 }}
+                      className="flex flex-wrap items-center gap-3 pt-1"
+                    >
                       <Link
                         href={slide.ctaHref}
-                        className={`inline-flex items-center justify-center rounded-sm px-6 py-3 text-sm font-medium transition-colors ${theme.ctaClass}`}
+                        className={`inline-flex h-11 items-center justify-center rounded-sm px-5 sm:px-6 text-sm font-medium transition-colors ${theme.ctaClass}`}
                       >
                         {ctaLabel}
                       </Link>
@@ -296,10 +367,10 @@ export function HeroSlider() {
                           type="button"
                           onClick={toggleDiya}
                           aria-pressed={diyaLit}
-                          className={`inline-flex items-center gap-2 rounded-sm border px-4 py-3 text-xs font-medium transition-colors ${
+                          className={`inline-flex h-11 items-center gap-2 rounded-sm border px-4 text-xs font-medium transition-colors ${
                             diyaLit
                               ? "border-brass-deep bg-umber text-marble"
-                              : "border-brass bg-marble/85 text-umber hover:bg-brass/20"
+                              : "border-brass bg-marble/90 text-umber hover:bg-brass/20"
                           }`}
                         >
                           <Flame
@@ -317,50 +388,7 @@ export function HeroSlider() {
                           </span>
                         </button>
                       )}
-                    </div>
-                  </motion.div>
-
-                  {/* Right: Torana stone arch framing the slide image with soft brass rim light */}
-                  <motion.div
-                    initial={false}
-                    animate={{
-                      opacity: isActive || prefersReducedMotion ? 1 : 0.25,
-                      x: prefersReducedMotion ? 0 : isActive ? 0 : -24,
-                    }}
-                    transition={{
-                      duration: prefersReducedMotion ? 0 : 0.7,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                    className="lg:col-span-6 flex items-end justify-center lg:justify-end gap-4"
-                  >
-                    {slide.hasDiyaInteraction && (
-                      <div className="hidden sm:block w-20 h-20 pb-4 shrink-0">
-                        <DiyaIllustration lit={diyaLit} className="w-full h-full" />
-                      </div>
-                    )}
-
-                    <div
-                      className={`relative w-full max-w-[260px] sm:max-w-[330px] lg:max-w-[390px] p-2.5 sm:p-3 border rounded-t-[999px] rounded-b-sm transition-shadow duration-700 ${
-                        theme.archBorderClass
-                      }`}
-                      style={{
-                        boxShadow: slideWarmed
-                          ? "0 0 0 1px rgba(184, 146, 63, 0.55), 0 28px 65px -20px rgba(224, 159, 62, 0.45)"
-                          : "0 0 0 1px rgba(184, 146, 63, 0.32), 0 24px 55px -24px rgba(184, 146, 63, 0.32)",
-                      }}
-                    >
-                      <ArchFrame shape="arch" className="aspect-[4/5]">
-                        <Image
-                          src={slide.image.src}
-                          alt={slide.image.alt}
-                          fill
-                          priority={idx === 0}
-                          loading={idx === 0 ? "eager" : "lazy"}
-                          sizes="(max-width: 768px) 260px, (max-width: 1024px) 330px, 390px"
-                          className="object-cover"
-                        />
-                      </ArchFrame>
-                    </div>
+                    </motion.div>
                   </motion.div>
                 </div>
               </div>
@@ -369,8 +397,8 @@ export function HeroSlider() {
         </div>
       </div>
 
-      {/* Visible 44px prev / next controls */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-5 z-20 mx-auto flex max-w-7xl items-center justify-end gap-2.5 px-4 sm:px-6">
+      {/* Visible 44px prev / next controls positioned safely inside the bottom padding clearance */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-4 z-20 mx-auto flex max-w-7xl items-center justify-end gap-2 px-4 sm:px-6">
         <button
           type="button"
           onClick={scrollPrev}
@@ -395,21 +423,21 @@ export function HeroSlider() {
 
       {/* Slim trust bar directly below the hero slider */}
       <div className="border-t border-stone bg-marble px-4 py-3 sm:px-6">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 text-xs text-umber">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-2 text-xs text-umber sm:flex sm:flex-wrap sm:items-center sm:justify-between">
           <span className="inline-flex items-center gap-2">
-            <Award className="h-4 w-4 text-tulsi" aria-hidden="true" />
+            <Award className="h-4 w-4 shrink-0 text-tulsi" aria-hidden="true" />
             <span>ISO 9001:2015 certified</span>
           </span>
           <span className="inline-flex items-center gap-2">
-            <Truck className="h-4 w-4 text-tulsi" aria-hidden="true" />
+            <Truck className="h-4 w-4 shrink-0 text-tulsi" aria-hidden="true" />
             <span>Free delivery from ₹500</span>
           </span>
           <span className="inline-flex items-center gap-2">
-            <PackageCheck className="h-4 w-4 text-tulsi" aria-hidden="true" />
+            <PackageCheck className="h-4 w-4 shrink-0 text-tulsi" aria-hidden="true" />
             <span>PAN India shipping</span>
           </span>
           <span className="inline-flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-tulsi" aria-hidden="true" />
+            <ShieldCheck className="h-4 w-4 shrink-0 text-tulsi" aria-hidden="true" />
             <span>Secure packaging</span>
           </span>
         </div>
